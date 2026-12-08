@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
+  getFreelanceJobs,
   getJobById,
   getJobs,
   getJobsByCategory,
@@ -12,6 +13,14 @@ import { AppPaginationMetadata } from "../data/PaginationMetadata";
 function useHome() {
   const [isLoading, setIsLoading] = useState(false);
   const [jobs, setJobs] = useState(JobListings);
+  const [isFreelanceLoading, setIsFreelanceLoading] = useState(false);
+  const [freelanceJobs, setFreelanceJobs] = useState([]);
+  const [freelancePaginationMetadata, setFreelancePaginationMetadata] =
+    useState(AppPaginationMetadata);
+  const [freelancePagination, setFreelancePagination] = useState({
+    page: 0,
+    size: 10,
+  });
   const [isJobDetailsLoading, setIsJobDetailsLoading] = useState(false);
   const [paginationMetadata, setPaginationMetadata] = useState(
     AppPaginationMetadata,
@@ -46,6 +55,45 @@ function useHome() {
       setIsLoading(false);
     }
   }, []);
+
+  const fetchAllFreelanceJobs = useCallback(async function (pageOverride = 0) {
+    setIsFreelanceLoading(true);
+    reset();
+
+    try {
+      const response = await getFreelanceJobs({ page: pageOverride, size: 10 });
+      const content = response.data?.data?.content || [];
+      const paginationData = {
+        pageNo: response.data?.data?.pageNo ?? 0,
+        totalPages: response.data?.data?.totalPages ?? 0,
+        last: response.data?.data?.last ?? true,
+        totalElements: response.data?.data?.totalElements ?? 0,
+      };
+
+      setFreelanceJobs(content);
+      setFreelancePagination({ page: pageOverride, size: 10 });
+      setFreelancePaginationMetadata(paginationData);
+    } catch (error) {
+      showErrorMsg(error);
+      setFreelanceJobs([]);
+    } finally {
+      setIsFreelanceLoading(false);
+    }
+  }, []);
+
+  const fetchNextFreelanceJob = useCallback(
+    async function () {
+      await fetchAllFreelanceJobs(freelancePagination.page + 1);
+    },
+    [freelancePagination.page, fetchAllFreelanceJobs],
+  );
+
+  const fetchPreviousFreelanceJob = useCallback(
+    async function () {
+      await fetchAllFreelanceJobs(Math.max(0, freelancePagination.page - 1));
+    },
+    [freelancePagination.page, fetchAllFreelanceJobs],
+  );
 
   const fetchAllJobsByCategory = useCallback(async function (category) {
     if (!category) return;
@@ -247,6 +295,12 @@ function useHome() {
     fetchPreviousJobByCategory,
     jobs,
     isLoading,
+    freelanceJobs,
+    isFreelanceLoading,
+    freelancePaginationMetadata,
+    fetchAllFreelanceJobs,
+    fetchNextFreelanceJob,
+    fetchPreviousFreelanceJob,
     alert,
     isJobDetailsLoading,
     jobDetails,

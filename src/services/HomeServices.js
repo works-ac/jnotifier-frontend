@@ -13,6 +13,13 @@ export async function getJobsByCategory(payload) {
   });
 }
 
+export async function getFreelanceJobs(payload) {
+  const params = payload ?? { page: 0, size: 10 };
+  return await ApplicationApi.get(HOME_SERVICE_BASE_URL + "freelance-jobs", {
+    params,
+  });
+}
+
 export async function getJobById(applicationId) {
   return await ApplicationApi.get(
     HOME_SERVICE_BASE_URL + "applications/" + applicationId,
