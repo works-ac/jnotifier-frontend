@@ -16,15 +16,12 @@ import {
   useTheme,
 } from "@mui/material";
 import React from "react";
-import Markdown from "react-markdown";
+import MarkdownRenderer from '../components/core/MarkdownRenderer';
 import useAppCss from "../hooks/useAppCss";
 import ShareDialog from "../components/core/ShareDialog";
 import useJobDetails from "../hooks/useJobDetails";
 import PropTypes from "prop-types";
 
-import remarkGfm from "remark-gfm";
-import rehypeRaw from "rehype-raw";
-import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import AppToolTip from "../components/core/AppToolTip";
 
 function NoticeDetailsCard({
@@ -116,50 +113,7 @@ function NoticeDetailsCard({
               Description
             </Typography>
 
-            <Markdown
-              remarkPlugins={[remarkGfm]}
-              rehypePlugins={[
-                rehypeRaw,
-                [
-                  rehypeSanitize,
-                  {
-                    ...defaultSchema,
-                    // 1. Define exactly which tags you want to allow
-                    tagNames: [
-                      "p",
-                      "br",
-                      "b",
-                      "strong",
-                      "i",
-                      "em",
-                      "table",
-                      "thead",
-                      "tbody",
-                      "tr",
-                      "th",
-                      "td",
-                      "ul",
-                      "ol",
-                      "li",
-                      "a",
-                      "h1",
-                      "h2",
-                      "h3",
-                      "h4",
-                      "h5",
-                      "h6",
-                    ],
-                    // 2. Optionally restrict attributes (like allowing 'className' on paragraphs)
-                    attributes: {
-                      ...defaultSchema.attributes,
-                      "*": ["className"], // allows classes on all permitted tags
-                    },
-                  },
-                ],
-              ]}
-            >
-              {noticeDescription}
-            </Markdown>
+            <MarkdownRenderer></MarkdownRenderer>
           </Box>
 
           {noticeDetailedAdv && (
@@ -186,50 +140,7 @@ function NoticeDetailsCard({
                   component="div"
                   sx={{ mb: 2, fontFamily: "Arial", textAlign: "justify" }}
                 >
-                  <Markdown
-                    remarkPlugins={[remarkGfm]}
-                    rehypePlugins={[
-                      rehypeRaw,
-                      [
-                        rehypeSanitize,
-                        {
-                          ...defaultSchema,
-                          // 1. Define exactly which tags you want to allow
-                          tagNames: [
-                            "p",
-                            "br",
-                            "b",
-                            "strong",
-                            "i",
-                            "em",
-                            "table",
-                            "thead",
-                            "tbody",
-                            "tr",
-                            "th",
-                            "td",
-                            "ul",
-                            "ol",
-                            "li",
-                            "a",
-                            "h1",
-                            "h2",
-                            "h3",
-                            "h4",
-                            "h5",
-                            "h6",
-                          ],
-                          // 2. Optionally restrict attributes (like allowing 'className' on paragraphs)
-                          attributes: {
-                            ...defaultSchema.attributes,
-                            "*": ["className"], // allows classes on all permitted tags
-                          },
-                        },
-                      ],
-                    ]}
-                  >
-                    {noticeDetailedAdv}
-                  </Markdown>
+                  <MarkdownRenderer></MarkdownRenderer>
                 </Box>
               </AccordionDetails>
 
