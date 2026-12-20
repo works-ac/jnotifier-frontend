@@ -185,7 +185,7 @@ function JobDetailsCard({
               Description
             </Typography>
 
-            <MarkdownRenderer></MarkdownRenderer>
+            <MarkdownRenderer>{shortDescription}</MarkdownRenderer>
           </Box>
 
           {viewPageDescription && (
@@ -212,7 +212,7 @@ function JobDetailsCard({
                   component="div"
                   sx={{ mb: 2, fontFamily: "Arial", textAlign: "justify" }}
                 >
-                  <MarkdownRenderer></MarkdownRenderer>
+                  <MarkdownRenderer>{viewPageDescription}</MarkdownRenderer>
                 </Box>
               </AccordionDetails>
 

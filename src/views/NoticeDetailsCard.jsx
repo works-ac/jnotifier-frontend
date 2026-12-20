@@ -113,7 +113,7 @@ function NoticeDetailsCard({
               Description
             </Typography>
 
-            <MarkdownRenderer></MarkdownRenderer>
+            <MarkdownRenderer>{noticeDescription}</MarkdownRenderer>
           </Box>
 
           {noticeDetailedAdv && (
@@ -140,7 +140,7 @@ function NoticeDetailsCard({
                   component="div"
                   sx={{ mb: 2, fontFamily: "Arial", textAlign: "justify" }}
                 >
-                  <MarkdownRenderer></MarkdownRenderer>
+                  <MarkdownRenderer>{noticeDetailedAdv}</MarkdownRenderer>
                 </Box>
               </AccordionDetails>
 
