@@ -26,7 +26,7 @@ import {
 } from "@mui/material";
 import PropTypes from "prop-types";
 import React from "react";
-import Markdown from "react-markdown";
+import MarkdownRenderer from '../components/core/MarkdownRenderer';
 import useAppCss from "../hooks/useAppCss";
 import useJobDetails from "../hooks/useJobDetails";
 import { AppConstants } from "../app/AppConstants";
@@ -38,9 +38,6 @@ import AppAlert from "../components/AppAlert";
 import JobApplyPrompt from "../components/JobApplyPrompt";
 import AppToolTip from "../components/core/AppToolTip";
 
-import remarkGfm from "remark-gfm";
-import rehypeRaw from "rehype-raw";
-import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 
 function JobDetailsCard({
   applicationId,
@@ -188,50 +185,7 @@ function JobDetailsCard({
               Description
             </Typography>
 
-            <Markdown
-              remarkPlugins={[remarkGfm]}
-              rehypePlugins={[
-                rehypeRaw,
-                [
-                  rehypeSanitize,
-                  {
-                    ...defaultSchema,
-                    // 1. Define exactly which tags you want to allow
-                    tagNames: [
-                      "p",
-                      "br",
-                      "b",
-                      "strong",
-                      "i",
-                      "em",
-                      "table",
-                      "thead",
-                      "tbody",
-                      "tr",
-                      "th",
-                      "td",
-                      "ul",
-                      "ol",
-                      "li",
-                      "a",
-                      "h1",
-                      "h2",
-                      "h3",
-                      "h4",
-                      "h5",
-                      "h6",
-                    ],
-                    // 2. Optionally restrict attributes (like allowing 'className' on paragraphs)
-                    attributes: {
-                      ...defaultSchema.attributes,
-                      "*": ["className"], // allows classes on all permitted tags
-                    },
-                  },
-                ],
-              ]}
-            >
-              {shortDescription}
-            </Markdown>
+            <MarkdownRenderer></MarkdownRenderer>
           </Box>
 
           {viewPageDescription && (
@@ -258,50 +212,7 @@ function JobDetailsCard({
                   component="div"
                   sx={{ mb: 2, fontFamily: "Arial", textAlign: "justify" }}
                 >
-                  <Markdown
-                    remarkPlugins={[remarkGfm]}
-                    rehypePlugins={[
-                      rehypeRaw,
-                      [
-                        rehypeSanitize,
-                        {
-                          ...defaultSchema,
-                          // 1. Define exactly which tags you want to allow
-                          tagNames: [
-                            "p",
-                            "br",
-                            "b",
-                            "strong",
-                            "i",
-                            "em",
-                            "table",
-                            "thead",
-                            "tbody",
-                            "tr",
-                            "th",
-                            "td",
-                            "ul",
-                            "ol",
-                            "li",
-                            "a",
-                            "h1",
-                            "h2",
-                            "h3",
-                            "h4",
-                            "h5",
-                            "h6",
-                          ],
-                          // 2. Optionally restrict attributes (like allowing 'className' on paragraphs)
-                          attributes: {
-                            ...defaultSchema.attributes,
-                            "*": ["className"], // allows classes on all permitted tags
-                          },
-                        },
-                      ],
-                    ]}
-                  >
-                    {viewPageDescription}
-                  </Markdown>
+                  <MarkdownRenderer></MarkdownRenderer>
                 </Box>
               </AccordionDetails>
 
