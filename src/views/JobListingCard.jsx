@@ -28,9 +28,20 @@ function JobListingCard({
   advNo,
   createdBy,
   createdAt,
+  showViewMore = true,
 }) {
   const theme = useTheme();
   const md = theme.breakpoints.values.md;
+
+  const tagItems =
+    typeof tags === "string"
+      ? tags
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean)
+      : Array.isArray(tags)
+        ? tags.map((t) => String(t).trim()).filter(Boolean)
+        : [];
 
   return (
     <Box
@@ -43,62 +54,76 @@ function JobListingCard({
             {title}
           </Typography>
 
-          <Stack direction="column" sx={{ mb: 1 }}>
-            {advNo && (
-              <Typography variant="caption" color="secondary">
-                Advertisement No: {advNo}
-              </Typography>
-            )}
+          {(advNo || applicationId) && (
+            <Stack direction="column" sx={{ mb: 1 }}>
+              {advNo && (
+                <Typography variant="caption" color="secondary">
+                  Advertisement No: {advNo}
+                </Typography>
+              )}
 
-            {applicationId && (
-              <Typography variant="caption" color="secondary">
-                Application ID: {applicationId}
-              </Typography>
-            )}
-          </Stack>
+              {applicationId && (
+                <Typography variant="caption" color="secondary">
+                  Application ID: {applicationId}
+                </Typography>
+              )}
+            </Stack>
+          )}
 
-          <Box component="div" sx={{ display: "flex", flexWrap: "wrap" }}>
-            {tags?.split(",")?.map((tag) => (
-              <Chip
-                label={tag?.trim()}
-                key={tag}
-                sx={{
-                  mr: 1,
-                  mb: 1,
-                  borderRadius: "8px",
-                }}
-                color="success"
-                icon={<InfoOutlineRounded fontSize="small" />}
-              />
-            ))}
-          </Box>
+          {tagItems.length > 0 && (
+            <Box component="div" sx={{ display: "flex", flexWrap: "wrap" }}>
+              {tagItems.map((tag) => (
+                <Chip
+                  label={tag}
+                  key={tag}
+                  sx={{
+                    mr: 1,
+                    mb: 1,
+                    borderRadius: "8px",
+                  }}
+                  color="success"
+                  icon={<InfoOutlineRounded fontSize="small" />}
+                />
+              ))}
+            </Box>
+          )}
 
-          <Box
-            component="div"
-            sx={{
-              display: "flex",
-              columnGap: 1,
-              flexWrap: "wrap",
-              my: 1,
-              flexDirection: "column",
-            }}
-          >
-            <Typography variant="body2">
-              Application Start Date: {applicationStartDate}
-            </Typography>
-            <Typography variant="body2">
-              Application End Date: {applicationEndDate}
-            </Typography>
-          </Box>
+          {(applicationStartDate || applicationEndDate) && (
+            <Box
+              component="div"
+              sx={{
+                display: "flex",
+                columnGap: 1,
+                flexWrap: "wrap",
+                my: 1,
+                flexDirection: "column",
+              }}
+            >
+              {applicationStartDate && (
+                <Typography variant="body2">
+                  Application Start Date: {applicationStartDate}
+                </Typography>
+              )}
+              {applicationEndDate && (
+                <Typography variant="body2">
+                  Application End Date: {applicationEndDate}
+                </Typography>
+              )}
+            </Box>
+          )}
 
           <FlexBox sx={{ flexDirection: "column", alignItems: "flex-end" }}>
-            <Typography variant="caption" color="secondary">
-              Posted By: {createdBy}
-            </Typography>
+            {createdBy && (
+              <Typography variant="caption" color="secondary">
+                Posted By: {createdBy}
+              </Typography>
+            )}
 
-            <Typography variant="caption" color="secondary">
-              Posted On: {dayjs(createdAt).format("DD/MM/YYYY")}
-            </Typography>
+            {createdAt && (
+              <Typography variant="caption" color="secondary">
+                Posted On: {dayjs(createdAt).format("DD/MM/YYYY")}
+              </Typography>
+            )}
           </FlexBox>
 
           <Divider />
@@ -122,34 +147,37 @@ function JobListingCard({
           </Box>
         </CardContent>
 
-        <CardActionArea
-          sx={{ display: "flex", justifyContent: "flex-end", p: 0.5 }}
-        >
-          <Button
-            variant="contained"
-            startIcon={<Visibility fontSize="small" />}
-            href={viewMoreLink}
-            target="_blank"
+        {showViewMore && viewMoreLink && (
+          <CardActionArea
+            sx={{ display: "flex", justifyContent: "flex-end", p: 0.5 }}
           >
-            View
-          </Button>
-        </CardActionArea>
+            <Button
+              variant="contained"
+              startIcon={<Visibility fontSize="small" />}
+              href={viewMoreLink}
+              target="_blank"
+            >
+              View
+            </Button>
+          </CardActionArea>
+        )}
       </Card>
     </Box>
   );
 }
 
 JobListingCard.propTypes = {
-  applicationId: PropTypes.string,
+  applicationId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   title: PropTypes.string.isRequired,
   applicationStartDate: PropTypes.string,
   applicationEndDate: PropTypes.string,
-  tags: PropTypes.array,
+  tags: PropTypes.oneOfType([PropTypes.string, PropTypes.array]),
   shortDescription: PropTypes.string,
   viewMoreLink: PropTypes.string,
-  advNo: PropTypes.string.isRequired,
-  createdBy: PropTypes.string.isRequired,
-  createdAt: PropTypes.string.isRequired,
+  advNo: PropTypes.string,
+  createdBy: PropTypes.string,
+  createdAt: PropTypes.string,
+  showViewMore: PropTypes.bool,
 };
 
 export default React.memo(JobListingCard);
