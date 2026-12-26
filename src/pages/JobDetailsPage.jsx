@@ -115,6 +115,7 @@ function JobDetailsPage() {
           tags={jobDetails.tags}
           title={jobDetails.title}
           viewPageDescription={jobDetails.viewPageDescription}
+          updates={jobDetails.updates}
           advFilePath={jobDetails.advFilePath}
           userAuthStatus={userAuthStatus}
           isArchivedJob={jobDetails.status}

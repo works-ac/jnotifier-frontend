@@ -1,27 +1,21 @@
 import React, { useState } from "react";
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Container,
-  Grid,
-  Paper,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { Box, Button, Container, Grid, Paper } from "@mui/material";
 import useAccounts from "../hooks/useAccounts";
 import useAppCss from "../hooks/useAppCss";
 import { useSelector } from "react-redux";
 import CircluarProgressLoader from "../components/CircluarProgressLoader";
 import { AppConstants } from "../app/AppConstants";
 import Login from "../views/Login";
-import { Logout, Person, Work, ArrowBack } from "@mui/icons-material";
+import { ArrowBack, Logout } from "@mui/icons-material";
 import ConfirmationDialog from "../components/ConfirmationDialog";
 import EditProfileDialog from "../components/EditProfileDialog";
 import AppliedJobsList from "../components/AppliedJobsList";
 import ProfileView from "../views/ProfileView";
+import FeedbackView from "../views/FeedbackView";
 import useSEO from "../hooks/useSEO";
+import ProfileCard from "../components/cards/ProfileCard";
+import AppliedJobsCard from "../components/cards/AppliedJobsCard";
+import FeedbackCard from "../components/cards/FeedbackCard";
 
 function AccountsPage() {
   useSEO({
@@ -33,7 +27,6 @@ function AccountsPage() {
   const [activeTab, setActiveTab] = useState(null);
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
-  const theme = useTheme();
   const {
     alert,
     handleAlertOnClose,
@@ -62,89 +55,42 @@ function AccountsPage() {
     return <Login />;
 
   return (
-    <Container maxWidth="lg" sx={{ mx: "auto" }}>
-      {activeTab === null ? (
-        <Grid container spacing={4} sx={{ mt: 4 }}>
-          <Grid item xs={12} sm={6} md={5}>
-            <Card
-              variant="elevation"
-              elevation={4}
-              sx={{
-                cursor: "pointer",
-                textAlign: "center",
-                py: 4,
-                transition: "0.3s",
-                "&:hover": {
-                  transform: "translateY(-5px)",
-                  boxShadow: theme.shadows[8],
-                },
-                width: "100%",
-              }}
-              onClick={() => setActiveTab("profile")}
-            >
-              <CardContent>
-                <Person
-                  sx={{
-                    fontSize: 80,
-                    color: theme.palette.primary.main,
-                    mb: 2,
-                  }}
-                />
-
-                <Typography variant="h5" color="primary" fontWeight="bold">
-                  Profile
-                </Typography>
-
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ mt: 1 }}
-                >
-                  Manage your personal details and account settings
-                </Typography>
-              </CardContent>
-            </Card>
+    <Container maxWidth="xl" sx={{ mx: "auto" }}>
+      {activeTab === null && (
+        <Grid container spacing={2} sx={{ mt: 4, justifyContent: "center" }}>
+          <Grid
+            item
+            xs={12}
+            sm={6}
+            md={4}
+            sx={{ display: "flex", justifyContent: "center" }}
+          >
+            <ProfileCard onClick={() => setActiveTab("profile")} />
           </Grid>
 
-          <Grid item xs={12} sm={6} md={5}>
-            <Card
-              variant="elevation"
-              elevation={4}
-              sx={{
-                cursor: "pointer",
-                textAlign: "center",
-                py: 4,
-                transition: "0.3s",
-                "&:hover": {
-                  transform: "translateY(-5px)",
-                  boxShadow: theme.shadows[8],
-                },
-              }}
-              onClick={() => setActiveTab("applied-jobs")}
-            >
-              <CardContent>
-                <Work
-                  sx={{
-                    fontSize: 80,
-                    color: theme.palette.primary.main,
-                    mb: 2,
-                  }}
-                />
-                <Typography variant="h5" color="primary" fontWeight="bold">
-                  Applied Jobs
-                </Typography>
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ mt: 1 }}
-                >
-                  View all the job vacancies you have applied for
-                </Typography>
-              </CardContent>
-            </Card>
+          <Grid
+            item
+            xs={12}
+            sm={6}
+            md={4}
+            sx={{ display: "flex", justifyContent: "center" }}
+          >
+            <AppliedJobsCard onClick={() => setActiveTab("applied-jobs")} />
+          </Grid>
+
+          <Grid
+            item
+            xs={12}
+            sm={6}
+            md={4}
+            sx={{ display: "flex", justifyContent: "center" }}
+          >
+            <FeedbackCard onClick={() => setActiveTab("feedback")} />
           </Grid>
         </Grid>
-      ) : (
+      )}
+
+      {activeTab === "profile" && (
         <Box>
           <Button
             variant="outlined"
@@ -156,19 +102,49 @@ function AccountsPage() {
           </Button>
 
           <Paper variant="elevation" elevation={4} sx={GlobalPaperCss}>
-            {activeTab === "profile" ? (
-              <ProfileView
-                profile={profile}
-                isProfileLoading={isProfileLoading}
-                alert={alert}
-                handleAlertOnClose={handleAlertOnClose}
-                setEditDialogOpen={setEditDialogOpen}
-                setLogoutDialogOpen={setLogoutDialogOpen}
-                isLoggingOut={isLoggingOut}
-              />
-            ) : (
-              <AppliedJobsList />
-            )}
+            <ProfileView
+              profile={profile}
+              isProfileLoading={isProfileLoading}
+              alert={alert}
+              handleAlertOnClose={handleAlertOnClose}
+              setEditDialogOpen={setEditDialogOpen}
+              setLogoutDialogOpen={setLogoutDialogOpen}
+              isLoggingOut={isLoggingOut}
+            />
+          </Paper>
+        </Box>
+      )}
+
+      {activeTab === "applied-jobs" && (
+        <Box>
+          <Button
+            variant="outlined"
+            onClick={() => setActiveTab(null)}
+            startIcon={<ArrowBack fontSize="small" />}
+            sx={{ mb: 2 }}
+          >
+            Back to Menu
+          </Button>
+
+          <Paper variant="elevation" elevation={4} sx={GlobalPaperCss}>
+            <AppliedJobsList />
+          </Paper>
+        </Box>
+      )}
+
+      {activeTab === "feedback" && (
+        <Box>
+          <Button
+            variant="outlined"
+            onClick={() => setActiveTab(null)}
+            startIcon={<ArrowBack fontSize="small" />}
+            sx={{ mb: 2 }}
+          >
+            Back to Menu
+          </Button>
+
+          <Paper variant="elevation" elevation={4} sx={GlobalPaperCss}>
+            <FeedbackView />
           </Paper>
         </Box>
       )}

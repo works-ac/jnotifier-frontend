@@ -13,11 +13,13 @@ import ArchivesPage from "../pages/ArchivesPage";
 import OfflinePage from "../pages/OfflinePage";
 import TermsPage from "../pages/TermsPage";
 import PrivacyPolicyPage from "../pages/PrivacyPolicyPage";
+import ErrorPage from "../pages/ErrorPage";
 
 const AppRoutes = createBrowserRouter([
   {
     path: "/",
     element: <AppLayout />,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
@@ -112,6 +114,7 @@ const AppRoutes = createBrowserRouter([
   {
     path: "/offline",
     element: <OfflinePage />,
+    errorElement: <ErrorPage />,
   },
 ]);
 

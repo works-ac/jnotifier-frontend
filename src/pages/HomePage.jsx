@@ -14,7 +14,12 @@ import {
   Tabs,
   Typography,
 } from "@mui/material";
-import { LaptopMac, SkipNext, SkipPrevious, Work } from "@mui/icons-material";
+import {
+  AccountBalance,
+  SkipNext,
+  SkipPrevious,
+  Work,
+} from "@mui/icons-material";
 import NoJobFoundImage from "../assets/notfound.jpg";
 import ListFilters from "../components/core/ListFilters";
 import useSEO from "../hooks/useSEO";
@@ -48,6 +53,7 @@ function HomePage() {
     fetchNextFreelanceJob,
     fetchPreviousFreelanceJob,
     fetchAllJobsByCategory,
+    fetchAllJobsByApplicationId,
     fetchNextJobByCategory,
     fetchPreviousJobByCategory,
     handleAlertOnClose,
@@ -108,15 +114,16 @@ function HomePage() {
           scrollButtons="auto"
         >
           <Tab
-            icon={<Work fontSize="small" />}
+            icon={<AccountBalance fontSize="small" />}
             iconPosition="start"
-            label="Government and Private Job"
+            label="Government Jobs"
             sx={{ fontWeight: 700, textTransform: "none" }}
           />
+
           <Tab
-            icon={<LaptopMac fontSize="small" />}
+            icon={<Work fontSize="small" />}
             iconPosition="start"
-            label="Freelance Jobs"
+            label="Private and Freelance Jobs"
             sx={{ fontWeight: 700, textTransform: "none" }}
           />
         </Tabs>
@@ -141,9 +148,11 @@ function HomePage() {
 
               <Collapse in={showFilter} unmountOnExit>
                 <ListFilters
+                  title="Filter your jobs by"
                   onReset={fetchAllJobs}
                   onSubmit={fetchAllJobsByCategory}
                   onClose={() => setShowFilter(false)}
+                  onSearchById={fetchAllJobsByApplicationId}
                 />
               </Collapse>
 
