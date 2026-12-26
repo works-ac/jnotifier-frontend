@@ -95,17 +95,26 @@ function useHome() {
     [freelancePagination.page, fetchAllFreelanceJobs],
   );
 
-  const fetchAllJobsByCategory = useCallback(async function (category) {
-    if (!category) return;
+  const fetchAllJobsByCategory = useCallback(async function (
+    category,
+    applicationId = "",
+  ) {
+    const trimmedAppId = applicationId?.toString().trim() || "";
+    if (!category && !trimmedAppId) return;
+    if (trimmedAppId.length > 100) {
+      showErrorMsg(new Error("Application ID cannot exceed 100 characters."));
+      return;
+    }
 
     setIsLoading(true);
     reset();
 
     try {
       const payload = {
-        search: category,
         page: 0,
         size: 10,
+        ...(category ? { search: category } : {}),
+        ...(trimmedAppId ? { applicationId: trimmedAppId } : {}),
       };
       const response = await getJobsByCategory(payload);
       const content = response.data?.data?.content || [];
@@ -127,6 +136,16 @@ function useHome() {
       setIsLoading(false);
     }
   }, []);
+
+  const fetchAllJobsByApplicationId = useCallback(
+    async function (categoryOrAppId, maybeAppId) {
+      const hasTwoArgs = maybeAppId !== undefined;
+      const selectedCategory = hasTwoArgs ? categoryOrAppId : "";
+      const rawAppId = hasTwoArgs ? maybeAppId : categoryOrAppId;
+      await fetchAllJobsByCategory(selectedCategory, rawAppId);
+    },
+    [fetchAllJobsByCategory],
+  );
 
   const fetchNextJob = useCallback(
     async function () {
@@ -291,6 +310,7 @@ function useHome() {
     fetchPreviousJob,
     fetchAllJobs,
     fetchAllJobsByCategory,
+    fetchAllJobsByApplicationId,
     fetchNextJobByCategory,
     fetchPreviousJobByCategory,
     jobs,

@@ -60,6 +60,7 @@ function NoticePage() {
 
           <Collapse in={showFilter} unmountOnExit>
             <ListFilters
+              title="Filter your notices by"
               onReset={fetchAllNotices}
               onSubmit={fetchAllNoticesByCategory}
               onClose={() => setShowFilter(false)}

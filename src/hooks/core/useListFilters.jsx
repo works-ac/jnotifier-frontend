@@ -6,6 +6,10 @@ function useListFilters() {
   const [isLoading, setIsLoading] = useState(false);
   const [jobCategories, setJobCategories] = useState([]);
   const [category, setCategory] = useState("");
+  const [applicationId, setApplicationIdState] = useState("");
+  const setApplicationId = useCallback((val) => {
+    setApplicationIdState(typeof val === "string" ? val.slice(0, 100) : "");
+  }, []);
   const { alert, handleAlertOnClose, reset, showErrorMsg } = useAppAlert();
 
   const fetchJobCategories = useCallback(async () => {
@@ -61,6 +65,8 @@ function useListFilters() {
     alert,
     category,
     setCategory,
+    applicationId,
+    setApplicationId,
     handleCategoryOnChange,
     fetchJobCategories,
     handleAlertOnClose,

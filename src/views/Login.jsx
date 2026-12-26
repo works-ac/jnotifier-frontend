@@ -112,14 +112,14 @@ function Login() {
             </Typography>
 
             <Typography
-              variant="h6"
+              variant="body1"
               sx={{
                 fontWeight: 700,
-                textTransform: "uppercase",
+                px: 1,
               }}
-              color="primary"
+              color="secondary"
             >
-              Single Sign-On (SSO)
+              Restricted Access
             </Typography>
           </Stack>
         </Stack>

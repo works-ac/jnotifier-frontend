@@ -26,7 +26,7 @@ import {
 } from "@mui/material";
 import PropTypes from "prop-types";
 import React from "react";
-import MarkdownRenderer from '../components/core/MarkdownRenderer';
+import MarkdownRenderer from "../components/core/MarkdownRenderer";
 import useAppCss from "../hooks/useAppCss";
 import useJobDetails from "../hooks/useJobDetails";
 import { AppConstants } from "../app/AppConstants";
@@ -38,7 +38,6 @@ import AppAlert from "../components/AppAlert";
 import JobApplyPrompt from "../components/JobApplyPrompt";
 import AppToolTip from "../components/core/AppToolTip";
 
-
 function JobDetailsCard({
   applicationId,
   title,
@@ -49,6 +48,7 @@ function JobDetailsCard({
   applyLink,
   advNo,
   viewPageDescription,
+  updates,
   advFilePath,
   userAuthStatus,
   isArchivedJob = false,
@@ -240,6 +240,93 @@ function JobDetailsCard({
                   Share
                 </Button>
               </AccordionActions>
+            </Accordion>
+          )}
+
+          {updates?.length > 0 && (
+            <Accordion sx={GlobalAccordianCss} defaultExpanded>
+              <AccordionSummary
+                aria-controls={`updates-content`}
+                id={`updates-header`}
+                expandIcon={<ExpandMore fontSize="small" />}
+              >
+                <Typography
+                  variant="h6"
+                  sx={{
+                    textTransform: "uppercase",
+                    fontWeight: 700,
+                    color: theme.palette.primary.A700,
+                  }}
+                >
+                  Updates
+                </Typography>
+              </AccordionSummary>
+
+              <AccordionDetails>
+                <Box
+                  component="div"
+                  sx={{ mb: 1, fontFamily: "Arial", textAlign: "justify" }}
+                >
+                  {updates
+                    .map((u) => u.content)
+                    .map((updateContent, index, arr) => (
+                      <Accordion
+                        key={index + 1}
+                        variant="outlined"
+                        defaultExpanded={index === arr.length - 1}
+                        sx={{
+                          mb: 1.5,
+                          borderRadius: 1.5,
+                          "&:before": { display: "none" },
+                          "&:last-child": { mb: 0 },
+                        }}
+                      >
+                        <AccordionSummary
+                          aria-controls={`update-${index + 1}-content`}
+                          id={`update-${index + 1}-header`}
+                          expandIcon={<ExpandMore fontSize="small" />}
+                        >
+                          <Stack
+                            direction="column"
+                            spacing={1}
+                            sx={{ justifyContent: "center" }}
+                          >
+                            <Typography
+                              variant="subtitle2"
+                              sx={{
+                                fontWeight: 700,
+                                color: theme.palette.primary.main,
+                              }}
+                            >
+                              Update {index + 1}
+                            </Typography>
+
+                            <Stack
+                              direction="row"
+                              spacing={0.5}
+                              sx={{ alignItems: "center", px: 0.5 }}
+                            >
+                              <Typography variant="caption" color="secondary">
+                                Posted on:
+                              </Typography>
+
+                              <Typography variant="caption" color="secondary">
+                                {updates[index]?.createdAt
+                                  ? `${new Date(updates[index].createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}`
+                                  : ""}
+                              </Typography>
+                            </Stack>
+                          </Stack>
+                        </AccordionSummary>
+                        <AccordionDetails>
+                          <MarkdownRenderer>
+                            {updateContent?.trim()}
+                          </MarkdownRenderer>
+                        </AccordionDetails>
+                      </Accordion>
+                    ))}
+                </Box>
+              </AccordionDetails>
             </Accordion>
           )}
 
